@@ -1,4 +1,5 @@
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
+import { Item } from '../items/item.entity';
 
 @Entity()
 export class TodoList {
@@ -7,4 +8,9 @@ export class TodoList {
 
   @Column()
   name: string;
+
+  @OneToMany(() => Item, (item) => item.todoList, {
+    cascade: true,
+  })
+  items: Item[];
 }

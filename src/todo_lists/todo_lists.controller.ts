@@ -11,6 +11,7 @@ import { CreateTodoListDto } from './dtos/create-todo_list';
 import { UpdateTodoListDto } from './dtos/update-todo_list';
 import { TodoList } from '../interfaces/todo_list.interface';
 import { TodoListsService } from './todo_lists.service';
+import { Item } from '../items/item.entity';
 
 @Controller('api/todolists')
 export class TodoListsController {
@@ -42,5 +43,21 @@ export class TodoListsController {
   @Delete('/:todoListId')
   delete(@Param() param: { todoListId: number }): Promise<void> {
     return this.todoListsService.delete(param.todoListId);
+  }
+
+  @Get('/:todoListId/items')
+  getItems(@Param() param: { todoListId: number }): Promise<Item[]> {
+    return this.todoListsService.getItems(param.todoListId);
+  }
+
+  @Post('/:todoListId/complete-all')
+  completeAllItems(
+    @Param() param: { todoListId: number },
+    @Body() body: { complete: boolean },
+  ): Promise<void> {
+    return this.todoListsService.completeAllItems(
+      param.todoListId,
+      body.complete,
+    );
   }
 }
